@@ -1,0 +1,18 @@
+[Unit]
+Description=HashiCorp Vault Auto-Unseal from OCI
+After=vault.service network-online.target
+Requires=vault.service
+
+[Service]
+Type=oneshot
+User=fastapi
+group=fastapi
+WorkingDirectory=/home/fastapi/git/vaultdemo
+ExecStart=/usr/local/bin/uv run main.py
+EnvironmentFile=/home/fastapi/git/vaultdemo/.env
+StandardOutput=journal
+StandardError=journal
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+[DEFAULT]
+user=<your oci>
+fingerprint=<your fingerprint>
+tenancy=<your tenancy>
+region=<your region>
+key_file=/root/.oci/private.pem
+
